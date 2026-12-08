@@ -7,7 +7,7 @@
     "test": "node --test tests/bcr_release.test.cjs"
   },
   "devDependencies": {
-    "@commitlint/cli": "21.0.2",
+    "@commitlint/cli": "21.3.0",
     "lefthook": "2.2.4",
     "release-please": "17.11.2"
   },
