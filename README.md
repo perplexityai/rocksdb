@@ -2,7 +2,7 @@
 
 Bazel overlay for [facebook/rocksdb](https://github.com/facebook/rocksdb),
 following the [Watchman overlay](https://github.com/perplexityai/watchman)
-layout. Upstream sources are pinned to **v11.8.1**.
+layout. Upstream sources are pinned to **v11.14.0**.
 
 ## Development build
 
@@ -63,7 +63,7 @@ bazel run -c opt --platforms=//bazel/platforms:linux_x64 \
 The consumer API is:
 
 ```starlark
-bazel_dep(name = "rocksdb", version = "11.8.1.bcr.1")
+bazel_dep(name = "rocksdb", version = "11.14.0")
 ```
 
 Depend on `@rocksdb//:rocksdb` from a `cc_library` or `cc_binary`.
@@ -79,8 +79,8 @@ registered only in the development harness. The overlay supports Linux and macOS
 The development harness patches jemalloc's build-time `nm` and `awk` actions
 for hermetic LLVM; consumers using that toolchain need the same fixes until
 they reach the jemalloc BCR module.
-Version `11.8.1` is published in the public BCR. Revision `11.8.1.bcr.1`
-adds Bazel 10 compatibility without changing the upstream RocksDB source.
+Version `11.8.1` and revision `11.8.1.bcr.1` are published in the public BCR.
+Version `11.14.0` refreshes the overlay to upstream RocksDB `v11.14.0`.
 
 To validate it through the local registry:
 
@@ -88,7 +88,7 @@ To validate it through the local registry:
 python3 tests/validate_bcr.py
 registry=$(mktemp -d)
 python3 tools/stage_bcr_entry.py --source-registry bcr \
-  --target-registry "$registry" --module rocksdb --version 11.8.1.bcr.1
+  --target-registry "$registry" --module rocksdb --version 11.14.0
 cd tests/bcr
 bazel build --registry="file://$registry" \
   --registry=https://bcr.bazel.build @rocksdb//:rocksdb //:smoke_test
@@ -176,7 +176,7 @@ macOS with its existing prefetch-test exclusion.
 The tests share the library's feature macros so they exercise the enabled codecs.
 A test-only patch allows an empty dictionary-compression parameter list when all
 codecs are disabled.
-On Linux, four `PrefetchTest.Basic` cases are filtered from presubmit: v11.8.1
+On Linux, four `PrefetchTest.Basic` cases are filtered from presubmit: upstream
 expects 2 MiB compaction reads but observes adaptive 256 KiB reads. The target
 remains available, and its other 102 cases still run.
 Bazel can retry the compaction service target after an intermittent checksum
@@ -196,7 +196,6 @@ suite timeout list on every platform because Bazel test timeouts cannot be
 selected by platform. Other test targets retain their existing configuration.
 
 GoogleTest `1.17.0.bcr.2` loads the C++ rules explicitly for Bazel 9. The overlay
-also patches v11.8.1 to keep trie bitvector storage aligned under libc++, use
-the correct buffer type in the Zstd checksum test callback, check the documented
-status for unavailable allocator factories, and test compression ratios without
-depending on platform-specific SST metadata size.
+also patches v11.14.0 to keep trie bitvector storage aligned under libc++, use
+the correct buffer type in the Zstd checksum test callback, and check the
+documented status for unavailable allocator factories.

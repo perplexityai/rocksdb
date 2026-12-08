@@ -1,5 +1,5 @@
 {
-    "url": "https://github.com/facebook/rocksdb/archive/refs/tags/v11.8.1.tar.gz",
-    "integrity": "sha256-YY2XJqfLHPTOA09M3KSd6YqmSGfdoGuRNxp5GuiSGv8=",
-    "strip_prefix": "rocksdb-11.8.1"
+    "url": "https://github.com/facebook/rocksdb/archive/refs/tags/v11.14.0.tar.gz",
+    "integrity": "sha256-o6h8RFr6oE9Lo7PXSMIDTx1jpwriG80CwHL3sw559a4=",
+    "strip_prefix": "rocksdb-11.14.0"
 }

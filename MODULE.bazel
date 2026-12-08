@@ -1,6 +1,6 @@
 module(
     name = "rocksdb_development",
-    version = "11.8.1.bcr.1",
+    version = "11.14.0",
 )
 
 bazel_dep(name = "llvm", version = "0.8.11")
@@ -25,9 +25,9 @@ http_archive(
         "//:bcr/patches/trie_bitvector_alignment.patch",
         "//:bcr/patches/upstream_test_portability.patch",
     ],
-    sha256 = "618d9726a7cb1cf4ce034f4cdca49de98aa64867dda06b91371a791ae8921aff",
-    strip_prefix = "rocksdb-11.8.1",
-    urls = ["https://github.com/facebook/rocksdb/archive/refs/tags/v11.8.1.tar.gz"],
+    sha256 = "a3a87c445afaa04f4ba3b3d748c2034f1d63a70ae21bcd02c072f7b30e79f5ae",
+    strip_prefix = "rocksdb-11.14.0",
+    urls = ["https://github.com/facebook/rocksdb/archive/refs/tags/v11.14.0.tar.gz"],
 )
 
 toolchain = use_extension("@llvm//extensions:toolchain.bzl", "toolchain")
