@@ -1,5 +1,23 @@
 # Changelog
 
+## 11.14.0 (2026-12-08)
+
+## What's Changed
+* fix: leave NDEBUG policy to C++ toolchains by @longlho in https://github.com/perplexityai/rocksdb/pull/27
+* ci: migrate CI back to GitHub Actions by @longlho in https://github.com/perplexityai/rocksdb/pull/34
+* chore(deps): update dependency lefthook to v2.2.4 by @renovate[bot] in https://github.com/perplexityai/rocksdb/pull/33
+* chore(deps): update bazel-contrib/setup-bazel action to v0.19.2 by @renovate[bot] in https://github.com/perplexityai/rocksdb/pull/29
+* chore(deps): update dependency @commitlint/cli to v21.3.0 by @renovate[bot] in https://github.com/perplexityai/rocksdb/pull/31
+* chore(deps): update dependency bazel to v9.3.1 by @renovate[bot] in https://github.com/perplexityai/rocksdb/pull/32
+* chore(deps): update dependency bazel to v9.3.3 by @renovate[bot] in https://github.com/perplexityai/rocksdb/pull/35
+* feat: upgrade RocksDB overlay to v11.14.0 by @longlho in https://github.com/perplexityai/rocksdb/pull/36
+* chore(deps): update actions/upload-artifact digest to cf430e0 by @renovate[bot] in https://github.com/perplexityai/rocksdb/pull/28
+
+## New Contributors
+* @renovate[bot] made their first contribution in https://github.com/perplexityai/rocksdb/pull/33
+
+**Full Changelog**: https://github.com/perplexityai/rocksdb/compare/v11.8.1.bcr.1...v11.14.0
+
 ## 11.8.1.bcr.1 (2026-10-29)
 
 ## What's Changed
