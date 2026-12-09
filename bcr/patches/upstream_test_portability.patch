@@ -94,7 +94,7 @@ diff --git a/db/db_write_buffer_manager_test.cc b/db/db_write_buffer_manager_tes
  
    options.write_buffer_manager->TEST_RefreshFlushInitiatorCandidate();
 -  ASSERT_OK(Put(Key(2), DummyString(200 << 10), WriteOptions()));
-+  ASSERT_OK(Put(Key(2), DummyString(300 << 10), WriteOptions()));
++  ASSERT_OK(Put(Key(2), DummyString(400 << 10), WriteOptions()));
    {
      InstrumentedMutexLock l(&mu);
      const uint64_t deadline = env_->NowMicros() + 30 * 1000 * 1000;
