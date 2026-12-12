@@ -8,7 +8,7 @@
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
-    "lefthook": "2.2.4",
+    "lefthook": "2.3.1",
     "release-please": "17.11.2"
   },
   "engines": {
